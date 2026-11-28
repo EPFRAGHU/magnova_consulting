@@ -24,6 +24,8 @@ class ContractInvoiceGenerationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // These tests reproduce the client's September sheet, where PPE was multiplied by 0; PPE itself is covered in ContractLabourPpeTest.
+        config(['magnova.contract_labour.ppe_enabled' => false]);
         Carbon::setTestNow('2026-10-05 10:00:00');
         config(['magnova.contract_labour.pf_round_digits' => 0]);   // the sheet numbers below are the client's workbook, which rounds PF
         $this->user = User::factory()->create();
