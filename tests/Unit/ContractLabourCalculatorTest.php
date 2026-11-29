@@ -12,6 +12,14 @@ use Tests\TestCase;
  */
 class ContractLabourCalculatorTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // These tests reproduce the client's September sheet, where PPE was multiplied by 0; PPE itself is covered in ContractLabourPpeTest.
+        config(['magnova.contract_labour.ppe_enabled' => false]);
+    }
+
     private const MONEY = [
         'earn_wages', 'ot_amount', 'bonus', 'leave_wages', 'pmjjby', 'pmsby', 'gross', 'pf_employee', 'esic_employee',
         'total_deduction', 'net_salary', 'pf_employer', 'esic_employer', 'ppe', 'lwf', 'total_contribution', 'total_ctc',

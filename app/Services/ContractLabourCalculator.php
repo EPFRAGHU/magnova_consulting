@@ -47,7 +47,8 @@ class ContractLabourCalculator
 
         $pfEmployer = $pfApplicable ? $this->pf($epfBase * $p['pf_employer_pct'] / 100, $p) : 0.0; // T
         $esicEmployer = $esicApplicable ? $esicWages * $p['esic_employer_pct'] / 100 : 0.0;   // U
-        $ppe = $p['ppe_enabled'] ? ($p['ppe_per_month'] / $p['day_divisor']) * $paidDays : 0.0; // V
+        // The sheet's IF(G>=26, 750, 750/26 x G): a full month's PPE once 26 days are paid, never more.
+        $ppe = $p['ppe_enabled'] ? ($p['ppe_per_month'] / $p['day_divisor']) * min($paidDays, $p['day_divisor']) : 0.0; // V
         $lwf = ($p['lwf_per_month'] / $p['day_divisor']) * $paidDays;                         // W
         $contribution = $pfEmployer + $esicEmployer + $ppe + $lwf;                            // X
         $ctc = $gross + $contribution;                                                        // Y

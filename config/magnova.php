@@ -75,7 +75,7 @@ return [
         'esic_employee_pct' => 0.75,        // on earned wages + overtime, no ceiling (as in the client's sheet)
         'esic_employer_pct' => 3.25,
         'ppe_per_month' => 750,
-        'ppe_enabled' => false,             // the sheet multiplies PPE by 0
+        'ppe_enabled' => true,              // PPE is charged every month (the September sheet had it multiplied by 0; the client wants it from September on)
         'lwf_per_month' => 5,
         'service_charge_pct' => 3.85,       // service charge = total CTC x pct / divisor
         'service_charge_divisor' => 1.18,

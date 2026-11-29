@@ -25,6 +25,8 @@ class ContractWageSheetTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // These tests reproduce the client's September sheet, where PPE was multiplied by 0; PPE itself is covered in ContractLabourPpeTest.
+        config(['magnova.contract_labour.ppe_enabled' => false]);
         $this->user = User::factory()->create();
         $this->contract = Client::create([
             'tenant_id' => $this->user->tenant_id, 'name' => 'Balmer Lawrie - Jatni', 'active' => true, 'payroll_profile' => 'contract_labour',
