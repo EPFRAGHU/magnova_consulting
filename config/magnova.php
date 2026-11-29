@@ -82,6 +82,14 @@ return [
         'gst_pct' => 18,
     ],
 
+    // Database backups (see App\Services\DatabaseBackup): the newest copies kept on the server, tables left out as they only hold
+    // temporary data, and the disk the off-site copy goes to (the R2 bucket in config/filesystems.php, used when its bucket is set).
+    'backup' => [
+        'keep' => 14,
+        'skip_tables' => ['sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs', 'login_otps', 'password_reset_tokens'],
+        'offsite_disk' => 'backup_r2',
+    ],
+
     // HSN/SAC code for manpower supply services shown on the tax invoice.
     'hsn_sac_code' => '998525',
     'state' => 'Odisha',

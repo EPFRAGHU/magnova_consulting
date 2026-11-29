@@ -14,6 +14,15 @@
  */
 return [
     [
+        'version' => '1.11.0',
+        'released_at' => '2026-11-29 07:20',
+        'title' => 'Database backups',
+        'changes' => [
+            ['new', 'Settings > Backups: a Back up now button and a list of backups with their size, row count, whether each was checked after writing, and a Download button.'],
+            ['new', 'An automatic backup every night at 2:30 AM India time. The newest 14 stay on the server, and each is also copied to a private Cloudflare R2 bucket once it is set up.'],
+        ],
+    ],
+    [
         'version' => '1.10.0',
         'released_at' => '2026-11-07 21:25',
         'title' => 'Akashvani Cuttack tax invoice design',
