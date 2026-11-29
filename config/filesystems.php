@@ -60,6 +60,21 @@ return [
             'report' => false,
         ],
 
+        // Off-site copy of the nightly database backup: a PRIVATE Cloudflare R2 bucket (S3 compatible).
+        // Set BACKUP_R2_BUCKET, BACKUP_R2_KEY, BACKUP_R2_SECRET and BACKUP_R2_ENDPOINT in Coolify to switch it on.
+        'backup_r2' => [
+            'driver' => 's3',
+            'key' => env('BACKUP_R2_KEY'),
+            'secret' => env('BACKUP_R2_SECRET'),
+            'region' => env('BACKUP_R2_REGION', 'auto'),
+            'bucket' => env('BACKUP_R2_BUCKET'),
+            'endpoint' => env('BACKUP_R2_ENDPOINT'),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
     ],
 
     /*

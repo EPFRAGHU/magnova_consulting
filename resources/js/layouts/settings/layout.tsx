@@ -6,6 +6,7 @@ import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
+import { index as backupsIndex } from '@/routes/backups';
 import { edit as editEstablishment } from '@/routes/establishment';
 import { edit as editEsic } from '@/routes/esic';
 import { edit as editMaintenance } from '@/routes/maintenance';
@@ -33,6 +34,11 @@ const sidebarNavItems: NavItem[] = [
     {
         title: 'ESIC',
         href: editEsic(),
+        icon: null,
+    },
+    {
+        title: 'Backups',
+        href: backupsIndex(),
         icon: null,
     },
     {
