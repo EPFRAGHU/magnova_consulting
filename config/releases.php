@@ -14,6 +14,14 @@
  */
 return [
     [
+        'version' => '1.11.1',
+        'released_at' => '2026-11-29 07:27',
+        'title' => 'Balmer Lawrie wages charge PPE',
+        'changes' => [
+            ['fixed', "Balmer Lawrie's Register of Wages now charges PPE as the client's own sheet does: 750 a month, in proportion below 26 paid days. It flows into the contribution, CTC, service charge, GST and the bill, for September and every month after."],
+        ],
+    ],
+    [
         'version' => '1.11.0',
         'released_at' => '2026-11-29 07:20',
         'title' => 'Database backups',
