@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\BackupController;
 use App\Http\Controllers\Settings\EsicController;
 use App\Http\Controllers\Settings\EstablishmentController;
 use App\Http\Controllers\Settings\MaintenanceController;
@@ -20,6 +21,9 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('settings/sac-codes', [SacCodeController::class, 'update'])->name('sac-codes.update');
     Route::get('settings/esic', [EsicController::class, 'edit'])->name('esic.edit');
     Route::post('settings/esic', [EsicController::class, 'store'])->name('esic.store');
+    Route::get('settings/backups', [BackupController::class, 'index'])->name('backups.index');
+    Route::post('settings/backups', [BackupController::class, 'store'])->name('backups.store');
+    Route::get('settings/backups/{file}', [BackupController::class, 'download'])->name('backups.download');
     Route::get('settings/maintenance', [MaintenanceController::class, 'edit'])->name('maintenance.edit');
     Route::patch('settings/maintenance', [MaintenanceController::class, 'update'])->name('maintenance.update');
 });
