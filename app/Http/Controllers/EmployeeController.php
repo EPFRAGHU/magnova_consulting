@@ -98,8 +98,18 @@ class EmployeeController extends Controller
             $request->merge(['esic_applicable' => $request->boolean('esic_applicable')]);
         }
 
+        // Same for the EPF and bonus boxes.
+        if ($request->has('pay_flags_form')) {
+            $request->merge([
+                'epf_applicable' => $request->boolean('epf_applicable'),
+                'bonus_applicable' => $request->boolean('bonus_applicable'),
+            ]);
+        }
+
         $data = $request->validate([
             'esic_applicable' => ['sometimes', 'boolean'],
+            'epf_applicable' => ['sometimes', 'boolean'],
+            'bonus_applicable' => ['sometimes', 'boolean'],
             'esic_covered_from' => ['nullable', 'date'],
             'client_id' => ['required', 'exists:clients,id'],
             'employee_code' => ['nullable', 'string', 'max:50'],

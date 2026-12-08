@@ -217,10 +217,11 @@ class WageRegisterCalculator
         $precision = 2;
         $esicCeiling = (float) config('magnova.esic_wage_ceiling');
 
-        $epfBase = $this->epfWageBase($monthlyWage, $month, $year);
+        // An employee marked EPF not applicable (a reliever candidate, for example) has no EPF, EDLI or admin charge.
+        $epfBase = $employee?->epf_applicable === false ? 0.0 : $this->epfWageBase($monthlyWage, $month, $year);
 
         $client = $employee?->client;
-        $bonus = $this->bonusFor($monthlyWage, $month, $year, $bonusEnabled, $client, $paidDays);
+        $bonus = $employee?->bonus_applicable === false ? 0.0 : $this->bonusFor($monthlyWage, $month, $year, $bonusEnabled, $client, $paidDays);
         $bonusBilled = BonusRule::forClient($client, $bonusEnabled)->billed;
         $esic = $current ? $this->esic()->calculate($monthlyWage, $month, $year, $employee, $bonus, $saved) : null;
         $epfEmployer = round($epfBase * config('magnova.epf_employee_pct') / 100, $precision);

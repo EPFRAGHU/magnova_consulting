@@ -13,6 +13,8 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 /**
  * @property Carbon|null $date_of_joining
  * @property Carbon|null $esic_covered_from
+ * @property bool $epf_applicable
+ * @property bool $bonus_applicable
  */
 class Employee extends Model
 {
@@ -20,7 +22,7 @@ class Employee extends Model
 
     protected $fillable = [
         'tenant_id', 'client_id', 'employee_code', 'name', 'gender', 'uan', 'epf_member_id',
-        'esic_no', 'esic_applicable', 'esic_covered_from', 'skill_category', 'designation', 'rate_per_day', 'date_of_joining',
+        'esic_no', 'esic_applicable', 'epf_applicable', 'bonus_applicable', 'esic_covered_from', 'skill_category', 'designation', 'rate_per_day', 'date_of_joining',
         'status', 'bank_name', 'bank_account_no', 'bank_ifsc',
     ];
 
@@ -30,6 +32,8 @@ class Employee extends Model
             'rate_per_day' => 'decimal:2',
             'date_of_joining' => 'date:Y-m-d',
             'esic_applicable' => 'boolean',
+            'epf_applicable' => 'boolean',
+            'bonus_applicable' => 'boolean',
             'esic_covered_from' => 'date:Y-m-d',
         ];
     }

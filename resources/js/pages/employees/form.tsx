@@ -23,6 +23,8 @@ type Employee = {
     epf_member_id: string | null;
     esic_no: string | null;
     esic_applicable: boolean;
+    epf_applicable: boolean;
+    bonus_applicable: boolean;
     esic_covered_from: string | null;
     skill_category: string;
     designation: string | null;
@@ -320,6 +322,57 @@ export default function EmployeeForm({
                                 </div>
                             </div>
 
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <input
+                                    type="hidden"
+                                    name="pay_flags_form"
+                                    value="1"
+                                />
+                                <div className="grid gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <Checkbox
+                                            id="epf_applicable"
+                                            name="epf_applicable"
+                                            defaultChecked={
+                                                employee?.epf_applicable ?? true
+                                            }
+                                        />
+                                        <Label htmlFor="epf_applicable">
+                                            EPF applicable
+                                        </Label>
+                                    </div>
+                                    <p className="text-muted-foreground text-xs">
+                                        Untick for a reliever candidate: no EPF,
+                                        EDLI or admin charge in wages, the
+                                        invoice and the ECR file.
+                                    </p>
+                                    <InputError
+                                        message={errors.epf_applicable}
+                                    />
+                                </div>
+                                <div className="grid gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <Checkbox
+                                            id="bonus_applicable"
+                                            name="bonus_applicable"
+                                            defaultChecked={
+                                                employee?.bonus_applicable ??
+                                                true
+                                            }
+                                        />
+                                        <Label htmlFor="bonus_applicable">
+                                            Bonus applicable
+                                        </Label>
+                                    </div>
+                                    <p className="text-muted-foreground text-xs">
+                                        Untick when this employee gets no bonus
+                                        even though the unit pays it.
+                                    </p>
+                                    <InputError
+                                        message={errors.bonus_applicable}
+                                    />
+                                </div>
+                            </div>
                             <div className="grid gap-4 sm:grid-cols-3">
                                 <div className="grid gap-2">
                                     <input

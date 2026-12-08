@@ -63,6 +63,7 @@
 @php
     $tenant = $invoice->tenant;
     $client = $invoice->client;
+    $acct = $client->bankDetails($tenant);
     $bonusRule = $bonusRule ?? $client->bonusRule();
     $monthName = \Carbon\Carbon::create()->month($invoice->month)->format('F');
     // Typed on the invoice, else the client's monthly period, else the whole calendar month.
@@ -101,6 +102,7 @@
                     @if ($supplierAddress)
                         <div class="meta">{{ $supplierAddress }}</div>
                     @endif
+                    <div class="meta">Email: {{ config('magnova.corporate_email') }} &nbsp;&nbsp; Contact No: {{ $tenant->contact_phone ?: '—' }}</div>
                 </div>
                 <table class="topline" style="margin-top:6px">
                     <tr>
@@ -139,7 +141,7 @@
         </tr>
         <tr>
             {{-- Extra height pushes the box down to the bottom of the page; it shrinks a little per extra designation. --}}
-            <td style="height:{{ number_format($dutySummary->count() <= 6 ? 5.08 : max(2.5, 5.08 - 0.12 * ($dutySummary->count() - 5)), 2, '.', '') }}in">
+            <td style="height:{{ number_format($dutySummary->count() <= 6 ? 4.93 : max(2.5, 4.93 - 0.12 * ($dutySummary->count() - 5)), 2, '.', '') }}in">
                 <div class="summary-title">Summary of Duties Performed in the Month of {{ $monthName }} {{ $invoice->year }}</div>
                 <table class="summary">
                     <thead>
@@ -199,13 +201,13 @@
                     <tr>
                         <td class="footer-col">
                             <div class="footer-title">Bank Details</div>
-                            <div>Bank: {{ $tenant->bank_name ?: '—' }}</div>
-                            <div>Account No.: {{ $tenant->bank_account_no ?: '—' }}</div>
-                            @if (config('magnova.bank_account_type'))
-                            <div>Account Type: {{ config('magnova.bank_account_type') }}</div>
+                            <div>Bank: {{ $acct['name'] ?: '—' }}</div>
+                            <div>Account No.: {{ $acct['account_no'] ?: '—' }}</div>
+                            @if ($acct['type'])
+                            <div>Account Type: {{ $acct['type'] }}</div>
                             @endif
-                            <div>IFSC Code: {{ $tenant->bank_ifsc ?: '—' }}</div>
-                            <div>Branch: {{ $tenant->bank_branch ?: '—' }}</div>
+                            <div>IFSC Code: {{ $acct['ifsc'] ?: '—' }}</div>
+                            <div>Branch: {{ $acct['branch'] ?: '—' }}</div>
                         </td>
                         <td class="footer-col">
                             <div class="footer-title">Terms and Conditions</div>

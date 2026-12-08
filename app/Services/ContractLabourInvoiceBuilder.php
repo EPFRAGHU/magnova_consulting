@@ -23,6 +23,7 @@ class ContractLabourInvoiceBuilder
      */
     public function build(Tenant $tenant, Client $client, int $month, int $year, string $invoiceNo, CarbonInterface $invoiceDate, array $categoryLines): array
     {
+        $bank = $client->bankDetails($tenant);
         $supplier = $this->party(
             $this->plainName((string) $tenant->name),
             $tenant->address,
@@ -98,10 +99,10 @@ class ContractLabourInvoiceBuilder
             'tax_words' => $this->words->amountToWordsWithPaise($taxTotal),
             'bank' => [
                 'holder' => $this->plainName((string) $tenant->name) ? 'M/s '.$this->plainName((string) $tenant->name) : null,
-                'bank' => $tenant->bank_name,
-                'account' => $tenant->bank_account_no,
-                'ifsc' => $tenant->bank_ifsc,
-                'branch' => $tenant->bank_branch,
+                'bank' => $bank['name'],
+                'account' => $bank['account_no'],
+                'ifsc' => $bank['ifsc'],
+                'branch' => $bank['branch'],
             ],
             'declaration' => $tenant->terms_and_conditions ?: config('magnova.default_terms_and_conditions'),
             'jurisdiction' => config('magnova.jurisdiction'),
