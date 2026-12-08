@@ -14,6 +14,16 @@
  */
 return [
     [
+        'version' => '1.12.0',
+        'released_at' => '2026-12-08 21:20',
+        'title' => 'EPF and bonus ticks per employee, bank per client, email on every bill',
+        'changes' => [
+            ['new', 'Each employee now has "EPF applicable" and "Bonus applicable" boxes next to the ESIC one. Unticked EPF means no EPF or EDLI in the register, wages, invoice and payslip, and the employee is left out of the ECR file. Unticked bonus means no bonus. Everyone stays ticked unless you change it.'],
+            ['new', 'Each client can have its own bank details (bank, branch, account number, IFSC, type). When an account number is filled in, every invoice design and the Balmer Lawrie bill print that bank instead of the Settings bank.'],
+            ['improved', 'The email and contact number now print on the standard, Zonal and Balmer Lawrie bills, as the AAD and Akashvani bills already did.'],
+        ],
+    ],
+    [
         'version' => '1.11.1',
         'released_at' => '2026-11-29 07:27',
         'title' => 'Balmer Lawrie wages charge PPE',
