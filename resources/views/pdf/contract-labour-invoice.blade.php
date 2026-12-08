@@ -99,6 +99,7 @@
                     @if ($supplier['address'])
                         <div class="meta">{{ $supplier['address'] }}</div>
                     @endif
+                    <div class="meta">Email: {{ config('magnova.corporate_email') }} &nbsp;&nbsp; Contact No: {{ $supplier['phone'] ?? '—' }}</div>
                 </div>
                 <table class="topline" style="margin-top:6px">
                     <tr>
@@ -136,7 +137,7 @@
             </td>
         </tr>
         <tr>
-            <td style="height:2.9in">
+            <td style="height:2.8in">
                 <div class="summary-title">Summary of Duties Performed in the Month of {{ $d['period_label'] }}</div>
                 <table class="summary">
                     <thead>

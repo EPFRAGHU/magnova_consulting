@@ -42,6 +42,7 @@ class Client extends Model
         'service_charge_on_basic', 'gst_exempt', 'esic_unit_mode', 'payroll_profile', 'principal_employer_name',
         'principal_employer_address', 'principal_employer_gstin', 'contract_start', 'contract_end', 'register_contractor_address', 'buyer_order_no', 'buyer_order_date',
         'billing_from_day', 'billing_from_month', 'billing_to_day', 'billing_to_month', 'invoice_layout',
+        'bank_name', 'bank_branch', 'bank_account_no', 'bank_ifsc', 'bank_account_type',
     ];
 
     protected function casts(): array
@@ -81,6 +82,35 @@ class Client extends Model
         $end = $to->day(min($this->billing_to_day, $to->daysInMonth));
 
         return $end->lt($start) ? null : [$start, $end];
+    }
+
+    /**
+     * The bank details printed on this client's invoices: its own, when an account number is filled in on the client page
+     * (the whole block then comes from the client), otherwise the company's from Settings.
+     *
+     * @return array{name: ?string, branch: ?string, account_no: ?string, ifsc: ?string, type: ?string}
+     */
+    public function bankDetails(?Tenant $tenant = null): array
+    {
+        if (trim((string) $this->bank_account_no) !== '') {
+            return [
+                'name' => $this->bank_name,
+                'branch' => $this->bank_branch,
+                'account_no' => $this->bank_account_no,
+                'ifsc' => $this->bank_ifsc,
+                'type' => $this->bank_account_type ?: config('magnova.bank_account_type'),
+            ];
+        }
+
+        $tenant ??= Tenant::find($this->tenant_id);
+
+        return [
+            'name' => $tenant?->bank_name,
+            'branch' => $tenant?->bank_branch,
+            'account_no' => $tenant?->bank_account_no,
+            'ifsc' => $tenant?->bank_ifsc,
+            'type' => config('magnova.bank_account_type'),
+        ];
     }
 
     /** This client's bonus rule (type, value, wage limit, billing and ESIC treatment). */

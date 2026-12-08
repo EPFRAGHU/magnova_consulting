@@ -41,6 +41,7 @@
 @php
     $tenant = $invoice->tenant;
     $client = $invoice->client;
+    $acct = $client->bankDetails($tenant);
     $bonusRule = $bonusRule ?? $client->bonusRule();
     [$billingPeriodStart, $billingPeriodEnd] = $invoice->billingPeriod();
     $monthShort = \Carbon\Carbon::create()->month($invoice->month)->format('M');
@@ -55,7 +56,7 @@
     $gstCharged = ((float) $invoice->cgst + (float) $invoice->sgst) > 0;
     $typedRef = trim((string) $invoice->ref_no);
     $invoiceDate = optional($invoice->invoice_date)->format('d/m/Y') ?: '—';
-    $bank = collect([$tenant->bank_name, $tenant->bank_branch])->filter()->implode(', ');
+    $bank = collect([$acct['name'], $acct['branch']])->filter()->implode(', ');
     // Rows below the duties table are lettered A, B, C ...; ESIC and bonus only appear when there is an amount.
     $lines = [['TOTAL WAGES', $invoice->base_amount, true], ['EPF @ '.$pct($epfTotalPct).'%', $epfTotal, false]];
     if ((float) $invoice->esi_employer > 0) {
@@ -125,10 +126,10 @@
 
     <div class="bank">
         <div>Bank Name :{{ $bank ?: '—' }}</div>
-        <div>Account No: {{ $tenant->bank_account_no ?: '—' }}</div>
-        <div>IFSC Code: {{ $tenant->bank_ifsc ?: '—' }}</div>
-        @if (config('magnova.bank_account_type'))
-            <div>Account Type: {{ config('magnova.bank_account_type') }}</div>
+        <div>Account No: {{ $acct['account_no'] ?: '—' }}</div>
+        <div>IFSC Code: {{ $acct['ifsc'] ?: '—' }}</div>
+        @if ($acct['type'])
+            <div>Account Type: {{ $acct['type'] }}</div>
         @endif
     </div>
 
@@ -162,6 +163,7 @@
     <div class="sign">
         <div>{{ config('magnova.invoice_signatory_name') }}</div>
         <div>{{ config('magnova.invoice_signatory_title') }}</div>
+        <div style="margin-top:0.12in">Contact No : {{ $tenant->contact_phone ?: '—' }} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{ config('magnova.corporate_email') }}</div>
     </div>
 </div>
 <div class="bar"></div>

@@ -42,6 +42,7 @@
 @php
     $tenant = $invoice->tenant;
     $client = $invoice->client;
+    $acct = $client->bankDetails($tenant);
     $bonusRule = $bonusRule ?? $client->bonusRule();
     [$billingPeriodStart, $billingPeriodEnd] = $invoice->billingPeriod();
     $monthShort = \Carbon\Carbon::create()->month($invoice->month)->format('M');
@@ -53,7 +54,7 @@
     $roundOff = round((float) $invoice->grand_total - $total, 2);
     $gstCharged = ((float) $invoice->cgst + (float) $invoice->sgst) > 0;
     $typedRef = trim((string) $invoice->ref_no);
-    $bank = collect([$tenant->bank_name, $tenant->bank_branch ? $tenant->bank_branch.' Branch' : null])->filter()->implode(' , ');
+    $bank = collect([$acct['name'], $acct['branch'] ? $acct['branch'].' Branch' : null])->filter()->implode(' , ');
 @endphp
 
 <div class="page">
@@ -110,10 +111,10 @@
 
     <div class="bank">
         <div>Bank Name : {{ $bank ?: '—' }}</div>
-        <div>Account No: {{ $tenant->bank_account_no ?: '—' }}</div>
-        <div>IFSC Code: {{ $tenant->bank_ifsc ?: '—' }}</div>
-        @if (config('magnova.bank_account_type'))
-            <div>Account Type: {{ config('magnova.bank_account_type') }}</div>
+        <div>Account No: {{ $acct['account_no'] ?: '—' }}</div>
+        <div>IFSC Code: {{ $acct['ifsc'] ?: '—' }}</div>
+        @if ($acct['type'])
+            <div>Account Type: {{ $acct['type'] }}</div>
         @endif
         @if ($client->gemc_no)
             <div>{{ $client->gemc_no }}</div>

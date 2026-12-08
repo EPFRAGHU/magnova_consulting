@@ -18,7 +18,9 @@ class EcrExportService
             ->where('month', $month)
             ->where('year', $year)
             ->with('employee')
-            ->get();
+            ->get()
+            // Employees marked EPF not applicable (reliever candidates and similar) are not in the ECR.
+            ->filter(fn (Wage $wage) => $wage->employee->epf_applicable !== false);
 
         $lines = $wages->map(function (Wage $wage) {
             $employee = $wage->employee;

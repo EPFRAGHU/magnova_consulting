@@ -51,6 +51,11 @@ type Client = {
     billing_to_day: number | null;
     billing_to_month: string;
     invoice_layout: string;
+    bank_name: string | null;
+    bank_branch: string | null;
+    bank_account_no: string | null;
+    bank_ifsc: string | null;
+    bank_account_type: string | null;
 };
 
 // A titled card, so the long form reads as a few clear groups.
@@ -273,6 +278,89 @@ export default function ClientForm({ client }: { client?: Client }) {
                                 </div>
                             </Section>
 
+                            <Section
+                                title="Bank details on this client's invoices"
+                                description="Leave all blank to print the company's bank details from Settings. Fill in the account number to print this bank block for this client instead."
+                            >
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="bank_name">
+                                            Bank name
+                                        </Label>
+                                        <Input
+                                            id="bank_name"
+                                            name="bank_name"
+                                            defaultValue={
+                                                client?.bank_name ?? ''
+                                            }
+                                        />
+                                        <InputError
+                                            message={errors.bank_name}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="bank_branch">
+                                            Branch
+                                        </Label>
+                                        <Input
+                                            id="bank_branch"
+                                            name="bank_branch"
+                                            defaultValue={
+                                                client?.bank_branch ?? ''
+                                            }
+                                        />
+                                        <InputError
+                                            message={errors.bank_branch}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="bank_account_no">
+                                            Account number
+                                        </Label>
+                                        <Input
+                                            id="bank_account_no"
+                                            name="bank_account_no"
+                                            defaultValue={
+                                                client?.bank_account_no ?? ''
+                                            }
+                                        />
+                                        <InputError
+                                            message={errors.bank_account_no}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="bank_ifsc">
+                                            IFSC code
+                                        </Label>
+                                        <Input
+                                            id="bank_ifsc"
+                                            name="bank_ifsc"
+                                            defaultValue={
+                                                client?.bank_ifsc ?? ''
+                                            }
+                                        />
+                                        <InputError
+                                            message={errors.bank_ifsc}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="bank_account_type">
+                                            Account type
+                                        </Label>
+                                        <Input
+                                            id="bank_account_type"
+                                            name="bank_account_type"
+                                            placeholder="CA"
+                                            defaultValue={
+                                                client?.bank_account_type ?? ''
+                                            }
+                                        />
+                                        <InputError
+                                            message={errors.bank_account_type}
+                                        />
+                                    </div>
+                                </div>
+                            </Section>
                             <Section title="Billing period on invoices">
                                 <p className="text-muted-foreground text-xs">
                                     Printed on every month&apos;s tax invoice
