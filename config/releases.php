@@ -14,6 +14,15 @@
  */
 return [
     [
+        'version' => '1.13.0',
+        'released_at' => '2026-12-15 04:40',
+        'title' => 'Client form in tabs',
+        'changes' => [
+            ['improved', 'Add and Edit Client now use tabs: Establishment, Billing, GST & charges, Invoice design, Bank details, Billing model, and Bonus & ESIC. The page is wider and has a Save bar that stays in view. One Save still stores every tab.'],
+            ['improved', 'A required field on another tab opens that tab for you, and a tab with a problem shows a red dot.'],
+        ],
+    ],
+    [
         'version' => '1.12.0',
         'released_at' => '2026-12-08 21:20',
         'title' => 'EPF and bonus ticks per employee, bank per client, email on every bill',
